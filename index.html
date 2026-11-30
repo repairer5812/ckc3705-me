@@ -103,6 +103,9 @@
   .compare li{padding:9px 0 9px 26px;position:relative;color:var(--tx-2);border-top:1px solid var(--line)}
   .compare li:first-child{border-top:0}
   .compare li::before{position:absolute;left:2px;top:9px;font-size:13px}
+  ul.plain{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+  ul.plain li{padding:6px 0 6px 24px;position:relative;color:var(--tx-2)}
+  ul.plain li::before{position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:13px}
   .bad li::before{content:"×";color:var(--deny);font-weight:700}
   .good li::before{content:"✓";color:var(--accent);font-weight:700}
   .panel-tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
@@ -112,6 +115,7 @@
 
   pre{background:#070a0d;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
     overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin:18px 0 0;color:#cfd8e3}
+  .card pre{font-size:12.5px;white-space:pre-wrap;word-break:break-word;padding:15px 16px;line-height:1.65}
   pre .c{color:#5f6b7a}
   pre .k{color:#8ab4ff}
   pre .s{color:#5eead4}
@@ -392,6 +396,25 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
       </div>
     </section>
 
+    <section id="license">
+      <p class="eyebrow">License and availability</p>
+      <h2>Open source, with nothing to pay to try it.</h2>
+      <div class="grid g3" style="margin-top:34px">
+        <div class="card">
+          <h3>Apache-2.0</h3>
+          <p>The whole thing — specification, verifier, agent client and CLI — is published under the Apache License 2.0. Self-host it, fork it, ship it inside a product.</p>
+        </div>
+        <div class="card">
+          <h3>No hosted tier yet</h3>
+          <p>There is no SaaS plan and no license fee. The public demo is a research preview running on a mock counter; the packages are what you would actually integrate.</p>
+        </div>
+        <div class="card">
+          <h3>Working on a deployment?</h3>
+          <p>Questions about the profile, a store implementation or an integration review are welcome at <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="status">
       <p class="eyebrow">Status</p>
       <h2>Research preview, stated plainly.</h2>
@@ -403,7 +426,7 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
       <div class="grid g2">
         <div class="card">
           <h3>What it does today</h3>
-          <ul class="good" style="margin-top:12px">
+          <ul class="good plain">
             <li>Offline mandate and request verification</li>
             <li>Hard time windows and action budgets</li>
             <li>Replay protection and optional one-task-per-person</li>
@@ -412,7 +435,7 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
         </div>
         <div class="card">
           <h3>What it deliberately leaves out</h3>
-          <ul class="bad" style="margin-top:12px">
+          <ul class="bad plain">
             <li>Real identity enrolment and payments</li>
             <li>No online revocation in v0 — a stopped delegation stays usable until it expires</li>
             <li>General browser automation</li>
