@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskMandate — per-task authorization for AI agents</title>
+<meta name="description" content="TaskMandate is an open protocol and developer toolkit that delegates exactly one task on one website to an AI agent — bounded in time and action count — and lets the website verify that permission on its own, on every request. SD-JWT VC, RFC 9421 HTTP Message Signatures (Web Bot Auth), Ed25519.">
+<link rel="canonical" href="https://ckc3705.me/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaskMandate">
+<meta property="og:title" content="TaskMandate — per-task authorization for AI agents">
+<meta property="og:description" content="One task. One site. Bounded time and actions. Verified by the website itself, without calling anyone.">
+<meta property="og:url" content="https://ckc3705.me/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TaskMandate — per-task authorization for AI agents">
+<meta name="twitter:description" content="One task. One site. Bounded time and actions. Verified by the website itself, without calling anyone.">
+<style>
+  :root{
+    --bg:#0a0c10;
+    --bg-2:#0e1116;
+    --panel:#11151b;
+    --panel-2:#141922;
+    --line:#1f2630;
+    --line-2:#2a3340;
+    --tx:#e8ecf2;
+    --tx-2:#a4afbf;
+    --tx-3:#737f91;
+    --accent:#5eead4;
+    --accent-2:#8ab4ff;
+    --warn:#f2b866;
+    --deny:#ef7a7a;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 15% -10%,rgba(94,234,212,.10),transparent 60%),
+                     radial-gradient(800px 420px at 90% 0%,rgba(138,180,255,.09),transparent 60%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:rgba(10,12,16,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav nav{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--tx-2)}
+  .nav nav a{text-decoration:none}
+  .nav nav a:hover{color:var(--tx)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 15px;
+    font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);
+    background:var(--panel-2);color:var(--tx);transition:.15s ease;white-space:nowrap}
+  .btn:hover{border-color:#3a4657;transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#062a25;border-color:transparent}
+  .btn.primary:hover{background:#7df0dd}
+  .btn.ghost{background:transparent}
+
+  /* hero */
+  .hero{padding:88px 0 64px}
+  .badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--tx-2);
+    border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:6px 13px}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;letter-spacing:-.03em;margin:24px 0 0;font-weight:680}
+  h1 .grad{background:linear-gradient(96deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(17px,2vw,19.5px);color:var(--tx-2);max-width:44em;margin:22px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+  .install{margin-top:26px;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);
+    font-size:14px;color:var(--tx-2);background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:11px 16px}
+  .install .p{color:var(--accent)}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .stat{flex:1 1 180px;padding:18px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:20px;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--tx-3)}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 14px}
+  h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2;letter-spacing:-.025em;margin:0;font-weight:660}
+  h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em;font-weight:640}
+  .sub{color:var(--tx-2);max-width:46em;margin:16px 0 0}
+  .grid{display:grid;gap:18px;margin-top:38px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card p{margin:8px 0 0;color:var(--tx-2);font-size:15px}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    border-radius:8px;background:rgba(94,234,212,.12);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:14px}
+  .compare{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:36px}
+  .compare ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+  .compare li{padding:9px 0 9px 26px;position:relative;color:var(--tx-2);border-top:1px solid var(--line)}
+  .compare li:first-child{border-top:0}
+  .compare li::before{position:absolute;left:2px;top:9px;font-size:13px}
+  .bad li::before{content:"×";color:var(--deny);font-weight:700}
+  .good li::before{content:"✓";color:var(--accent);font-weight:700}
+  .panel-tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:650;padding:4px 9px;border-radius:6px}
+  .tag-bad{color:var(--deny);background:rgba(239,122,122,.10)}
+  .tag-good{color:var(--accent);background:rgba(94,234,212,.10)}
+
+  pre{background:#070a0d;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+    overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin:18px 0 0;color:#cfd8e3}
+  pre .c{color:#5f6b7a}
+  pre .k{color:#8ab4ff}
+  pre .s{color:#5eead4}
+  code{font-family:var(--mono);font-size:.92em}
+  p code,li code,td code{background:rgba(255,255,255,.06);border:1px solid var(--line);
+    border-radius:5px;padding:1px 5px;color:#d7e2ee}
+
+  table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14.5px}
+  th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx-3);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+  td{color:var(--tx-2)}
+  td:first-child{color:var(--tx);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  .tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .tbl-wrap td,.tbl-wrap th{border-bottom:1px solid var(--line)}
+  .tbl-wrap table{margin:0}
+
+  .flow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px}
+  .flow .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+  .flow .step .who{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3);font-weight:650}
+  .flow .step b{display:block;margin:8px 0 6px;font-size:16px}
+  .flow .step p{margin:0;color:var(--tx-2);font-size:14.5px}
+
+  .note{display:flex;gap:14px;align-items:flex-start;background:rgba(242,184,102,.07);
+    border:1px solid rgba(242,184,102,.28);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+  .note strong{color:var(--warn)}
+  .note p{margin:0;color:var(--tx-2);font-size:14.5px}
+
+  .ko{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .ko p{color:var(--tx-2);margin:10px 0 0;font-size:15px}
+
+  footer{border-top:1px solid var(--line);background:var(--bg-2);padding:48px 0 40px;margin-top:0}
+  .foot{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start}
+  .foot .col h4{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3);margin:0 0 12px;font-weight:650}
+  .foot .col a{display:block;color:var(--tx-2);text-decoration:none;font-size:14.5px;padding:3px 0}
+  .foot .col a:hover{color:var(--tx)}
+  .legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13.5px;color:var(--tx-3)}
+  .legal .entity b{color:var(--tx-2);font-weight:600}
+  @media(max-width:720px){
+    .nav nav{display:none}
+    .hero{padding:60px 0 44px}
+    section{padding:52px 0}
+    .stat{border-right:0;border-bottom:1px solid var(--line)}
+    .stat:last-child{border-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M16 8.5l6 2.6v5.2c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8v-5.2l6-2.6z" stroke="#5eead4" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M13.4 16.1l1.9 1.9 3.5-3.6" stroke="#8ab4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TaskMandate</span>
+    </a>
+    <nav>
+      <a href="#problem">Why</a>
+      <a href="#how">How it works</a>
+      <a href="#enforce">Enforcement</a>
+      <a href="#packages">Packages</a>
+      <a href="#status">Status</a>
+    </nav>
+    <a class="btn primary" href="https://github.com/repairer5812/task-mandate">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" style="border-top:0">
+      <span class="badge"><span class="dot"></span> v0.3 · open source · research preview</span>
+      <h1>Give an AI agent one task.<br><span class="grad">And nothing more.</span></h1>
+      <p class="lede">
+        TaskMandate is an open protocol and developer toolkit for delegating a single task on a single
+        website to an AI agent. The mandate carries exactly what is allowed — one origin, one task, one
+        time window, one action budget — and the website verifies it on every request, by itself,
+        without calling anyone.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/repairer5812/task-mandate/blob/main/docs/SPEC.md">Read the specification</a>
+        <a class="btn" href="https://task-mandate-demo.repairer5812.workers.dev/sim">Try the live demo</a>
+        <a class="btn ghost" href="#how">See the code</a>
+      </div>
+      <div class="install"><span class="p">$</span> npm i @task-mandate/core @task-mandate/agent</div>
+
+      <div class="stats">
+        <div class="stat"><b>Apache-2.0</b><span>License, no copyleft</span></div>
+        <div class="stat"><b>6 packages</b><span>core · agent · hono · cli · store</span></div>
+        <div class="stat"><b>0 round trips</b><span>Verification is local</span></div>
+        <div class="stat"><b>Ed25519</b><span>+ SD-JWT VC + RFC 9421</span></div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <p class="eyebrow">Why</p>
+      <h2>An agent should inherit a task, not an account.</h2>
+      <p class="sub">
+        When software acts for a person today, it does so with a credential that was never scoped to the
+        job: an API key that opens every endpoint, an OAuth token with broad scopes and a long life, or a
+        browser session that is simply the whole account. The person hands over more authority than the
+        task needs, and the website has no way to tell what the agent was actually hired to do.
+      </p>
+      <div class="compare">
+        <div class="card">
+          <span class="panel-tag tag-bad">Today</span>
+          <h3 style="margin-top:14px">Account-level authority</h3>
+          <ul class="bad">
+            <li>One key or token for every endpoint and every task</li>
+            <li>Valid until someone remembers to revoke it</li>
+            <li>No limit on how many times the agent acts</li>
+            <li>The site either trusts the caller fully, or blocks it</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="panel-tag tag-good">With a mandate</span>
+          <h3 style="margin-top:14px">Task-level authority</h3>
+          <ul class="good">
+            <li>Bound to one site origin and one task type</li>
+            <li>Expires on its own — chunks of minutes, renewed while the task runs</li>
+            <li>Optional action budget, e.g. <code>maxActions: 1</code></li>
+            <li>The site refuses out-of-scope requests with a reason code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <p class="eyebrow">How it works</p>
+      <h2>A signed permission, checked on the receiving side.</h2>
+      <p class="sub">
+        The person signs a mandate with their own key. The agent signs each request with its own key and
+        sends the mandate alongside it. The website verifies both signatures, the audience, the task, the
+        time window and the action count — then allows the request or returns one reason code.
+      </p>
+
+      <div class="flow">
+        <div class="step">
+          <div class="who">1 · Person</div>
+          <b>Issue the mandate</b>
+          <p>A compact SD-JWT VC naming the agent's public key, the site, the task, the expiry and an optional action limit.</p>
+        </div>
+        <div class="step">
+          <div class="who">2 · Agent</div>
+          <b>Sign every request</b>
+          <p>HTTP Message Signatures (RFC 9421, Web Bot Auth tag) over the actual request, with the mandate in an <code>Agent-Mandate</code> header.</p>
+        </div>
+        <div class="step">
+          <div class="who">3 · Website</div>
+          <b>Verify locally</b>
+          <p>Checks signatures, audience, task, clock and counters against its own store. No issuer call, no network check.</p>
+        </div>
+      </div>
+
+<pre><span class="c">// 1. Issue a mandate for one task, on one site, for 30 minutes</span>
+<span class="k">import</span> { issueMandate } <span class="k">from</span> <span class="s">"@task-mandate/core"</span>;
+
+<span class="k">const</span> mandate = <span class="k">await</span> issueMandate({
+  principalKey: principal.priv,
+  agentPublicKey: agent.pub,
+  audience: <span class="s">"https://court.example"</span>,
+  task: { type: <span class="s">"reserve"</span>, resource: <span class="s">"court-3"</span> },
+  limits: { maxActions: 1 },
+  durationSec: 1800,
+});
+
+<span class="c">// 2. Sign the request as the agent</span>
+<span class="k">const</span> signed = <span class="k">await</span> signRequest(reserve(), { mandate, agentKey: agent.priv });
+
+<span class="c">// 3. Verify on the website, offline</span>
+<span class="k">const</span> decision = <span class="k">await</span> verifyRequest(
+  signed,
+  { origin: <span class="s">"https://court.example"</span> },
+  { requireTask: { type: <span class="s">"reserve"</span>, resource: <span class="s">"court-3"</span> } },
+  memoryStore(),
+);
+<span class="k">if</span> (decision.decision !== <span class="s">"allow"</span>) <span class="k">throw new</span> Error(decision.code);</pre>
+
+      <div class="note">
+        <div>
+          <strong>Nothing is filed for real in the demo.</strong>
+          <p style="margin-top:6px">The public demo runs a voice-delegation flow against a mock civil-service counter. It exists to show the headers, the verification and the refusal codes end to end.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="enforce">
+      <p class="eyebrow">Enforcement</p>
+      <h2>What the website can actually check.</h2>
+      <p class="sub">
+        Every check is local and deterministic. A failed check returns one code, so the agent can be told
+        why it was refused without exposing anything else.
+      </p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Check</th><th>Enforced by the site</th><th>Reason code</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Audience</td><td>The mandate is for this origin and no other</td><td><code>AUD_MISMATCH</code></td></tr>
+            <tr><td>Task</td><td>Type and resource match the route that requires them</td><td><code>TASK_NOT_ALLOWED</code></td></tr>
+            <tr><td>Time window</td><td>Not before, not expired, not longer than the site allows</td><td><code>NOT_YET_VALID</code> · <code>EXPIRED</code> · <code>LIFETIME_TOO_LONG</code></td></tr>
+            <tr><td>Action budget</td><td>No more than <code>maxActions</code>; refunded when the handler fails</td><td><code>LIMIT_EXCEEDED</code></td></tr>
+            <tr><td>Request signature</td><td>Signed by the key the mandate names</td><td><code>SIG_MISSING</code> · <code>SIG_INVALID</code> · <code>KEY_MISMATCH</code></td></tr>
+            <tr><td>Replay</td><td>Each signature nonce is used once</td><td><code>REPLAY</code></td></tr>
+            <tr><td>Issuer trust</td><td>Only mandates from issuers the site lists</td><td><code>ISSUER_NOT_TRUSTED</code></td></tr>
+            <tr><td>Person attestation</td><td>Optional binding of a person to the principal key</td><td><code>PERSON_REQUIRED</code> · <code>PERSON_INVALID</code></td></tr>
+            <tr><td>One active task</td><td>One live task per person, when the site asks for it</td><td><code>SUPERSEDED</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="standards">
+      <p class="eyebrow">Built on what already exists</p>
+      <h2>A profile, not another identity stack.</h2>
+      <p class="sub">
+        TaskMandate does not invent a new token format or a new handshake. It adds one header and a few
+        claims to standards a website can already implement and an auditor can already read.
+      </p>
+      <div class="grid g3">
+        <div class="card">
+          <h3>SD-JWT VC</h3>
+          <p>The mandate is a verifiable credential the person signs. Claims are plain JSON; the signature is checked with the principal's own key.</p>
+        </div>
+        <div class="card">
+          <h3>RFC 9421 · Web Bot Auth</h3>
+          <p>Each request carries an HTTP Message Signature using the Web Bot Auth tag, so the signature covers the request that was actually sent.</p>
+        </div>
+        <div class="card">
+          <h3>Ed25519 &amp; JWK thumbprints</h3>
+          <p>Keys are Ed25519 JWKs. Identifiers are RFC 7638 SHA-256 thumbprints, so nothing has to be registered anywhere to be named.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <p class="eyebrow">Packages</p>
+      <h2>Small, separate, and usable on their own.</h2>
+      <p class="sub">
+        Six packages on npm at version 0.3.0. The core runs on WebCrypto alone with no I/O; the agent side
+        runs in browsers, Cloudflare Workers and Node.js.
+      </p>
+
+      <div class="tbl-wrap" style="margin-top:34px">
+        <table>
+          <thead><tr><th>Package</th><th>What is in it</th></tr></thead>
+          <tbody>
+            <tr><td><code>@task-mandate/core</code></td><td>Issuing and verifying mandates, person attestations, renewal planning, the <code>Store</code> interface and an in-memory store. WebCrypto only.</td></tr>
+            <tr><td><code>@task-mandate/agent</code></td><td><code>signRequest</code>, <code>mandatedFetch</code> and the long-task <code>Renewer</code>.</td></tr>
+            <tr><td><code>@task-mandate/hono</code></td><td>The <code>taskMandate</code> middleware for Hono, including action refunds on failure.</td></tr>
+            <tr><td><code>@task-mandate/cli</code></td><td>The <code>tm</code> command: keys, issuing, inspecting and renewing.</td></tr>
+            <tr><td><code>@task-mandate/store-conformance</code></td><td>A Vitest suite for checking your own <code>Store</code> implementation.</td></tr>
+            <tr><td><code>@task-mandate/store-pg</code></td><td>PostgreSQL <code>Store</code> and the pilot online store.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:26px">
+        <div class="card">
+          <h3>On the website</h3>
+<pre style="margin-top:12px"><span class="k">import</span> { taskMandate, memoryStore } <span class="k">from</span> <span class="s">"@task-mandate/hono"</span>;
+
+<span class="k">const</span> guard = taskMandate({ origin: <span class="s">"https://court.example"</span>, store: memoryStore() });
+app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span class="s">"reserve"</span> } }), handler);</pre>
+        </div>
+        <div class="card">
+          <h3>On the agent</h3>
+<pre style="margin-top:12px"><span class="k">import</span> { mandatedFetch } <span class="k">from</span> <span class="s">"@task-mandate/agent"</span>;
+
+<span class="c">// checks audience and expiry before it signs and sends</span>
+<span class="k">await</span> mandatedFetch(<span class="s">"https://court.example/reserve"</span>, init, { mandate, agentKey });</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="status">
+      <p class="eyebrow">Status</p>
+      <h2>Research preview, stated plainly.</h2>
+      <p class="sub">
+        TaskMandate is experimental code at version 0.3, published so the protocol can be read, tested and
+        argued with. It is not a finished product, and we would rather say so than let a website deploy it
+        believing otherwise.
+      </p>
+      <div class="grid g2">
+        <div class="card">
+          <h3>What it does today</h3>
+          <ul class="good" style="margin-top:12px">
+            <li>Offline mandate and request verification</li>
+            <li>Hard time windows and action budgets</li>
+            <li>Replay protection and optional one-task-per-person</li>
+            <li>Long tasks through renewed short mandates</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What it deliberately leaves out</h3>
+          <ul class="bad" style="margin-top:12px">
+            <li>Real identity enrolment and payments</li>
+            <li>No online revocation in v0 — a stopped delegation stays usable until it expires</li>
+            <li>General browser automation</li>
+            <li>Automated review only; no independent security audit yet</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <div>
+          <strong>Deployment note for integrators.</strong>
+          <p style="margin-top:6px">Action limits and task checks apply only on routes that set <code>requireTask</code>, and <code>trustedIssuers</code> is empty by default. Read <em>Before you deploy</em> in the repository before putting this in front of real users.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ko">
+      <p class="eyebrow">국문 요약</p>
+      <h2>한 과업, 한 사이트, 정해진 시간과 횟수.</h2>
+      <div class="ko" style="margin-top:28px">
+        <p>
+          TaskMandate는 사람이 AI 에이전트에게 <b>하나의 과업</b>만 맡기도록 만드는 오픈소스 프로토콜입니다.
+          위임장에는 사이트 주소, 과업 종류, 만료 시각, 최대 실행 횟수가 함께 서명되어 담기고,
+          웹사이트는 요청이 올 때마다 그 위임장을 <b>스스로 검증</b>합니다. 발급자에게 다시 물어보지 않습니다.
+        </p>
+        <p>
+          계정 권한(API 키, OAuth 토큰, 브라우저 세션)을 통째로 넘기는 대신, 필요한 만큼만 정해진 기간 동안 넘깁니다.
+          표준(SD-JWT VC, RFC 9421 HTTP Message Signatures · Web Bot Auth, Ed25519)을 그대로 쓰고,
+          그 위에 헤더 하나와 몇 개의 클레임만 더했습니다. 코드는 Apache-2.0 라이선스로 공개되어 있습니다.
+        </p>
+        <p style="color:var(--tx-3);font-size:14px;margin-top:16px">
+          현재 버전 0.3은 연구용 미리보기이며, 실제 신원 확인·결제·온라인 철회는 아직 포함하지 않습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-bottom:72px">
+      <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+        <div>
+          <h2>Read the spec, run the demo, break it.</h2>
+          <p class="sub" style="margin-top:12px">
+            Source, specification, integration guide and security policy are in the repository.
+            We are glad to hear about a case the profile gets wrong.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:230px">
+          <a class="btn primary" href="https://github.com/repairer5812/task-mandate">github.com/repairer5812/task-mandate</a>
+          <a class="btn" href="mailto:hello@ckc3705.me">hello@ckc3705.me</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="col" style="max-width:300px">
+        <div class="brand" style="font-size:15px;margin-bottom:12px">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:22px;height:22px">
+            <rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.6"/>
+            <path d="M16 8.5l6 2.6v5.2c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8v-5.2l6-2.6z" stroke="#5eead4" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span>TaskMandate</span>
+        </div>
+        <p style="color:var(--tx-3);font-size:13.5px;margin:0">
+          An open protocol for per-task, per-site delegation of work to AI agents.
+        </p>
+      </div>
+      <div class="col">
+        <h4>Project</h4>
+        <a href="https://github.com/repairer5812/task-mandate">Repository</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/docs/SPEC.md">Specification</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/docs/INTEGRATION.md">Integration guide</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/SECURITY.md">Security policy</a>
+      </div>
+      <div class="col">
+        <h4>Packages</h4>
+        <a href="https://www.npmjs.com/package/@task-mandate/core">@task&#8209;mandate/core</a>
+        <a href="https://www.npmjs.com/package/@task-mandate/agent">@task&#8209;mandate/agent</a>
+        <a href="https://www.npmjs.com/package/@task-mandate/hono">@task&#8209;mandate/hono</a>
+        <a href="https://www.npmjs.com/package/@task-mandate/cli">@task&#8209;mandate/cli</a>
+      </div>
+      <div class="col">
+        <h4>Demo</h4>
+        <a href="https://task-mandate-demo.repairer5812.workers.dev/sim">Voice delegation</a>
+        <a href="https://task-mandate-demo.repairer5812.workers.dev/">Demo index</a>
+        <h4 style="margin-top:18px">Contact</h4>
+        <a href="mailto:hello@ckc3705.me">hello@ckc3705.me</a>
+      </div>
+    </div>
+    <div class="legal">
+      <div class="entity">
+        © 2026 <b>AI Future Education Lab</b> (인공지능(AI)미래교육연구소) · Seoul, Republic of Korea
+      </div>
+      <div>TaskMandate is released under the Apache License 2.0.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
