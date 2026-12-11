@@ -15,7 +15,7 @@
 2. GitHub 웹에서 https://github.com/repairer5812/ckc3705-me/upload/main → 바뀐 파일 업로드 → Commit.
 3. 1~2분 뒤 https://ckc3705.me 에 반영된다. (`CNAME` 파일은 반드시 유지)
 
-> 2026-12-11 확인: Pickle에 연결된 GitHub 계정 `@kcai3705-lgtm`은 `repairer5812/ckc3705-me`에 push 권한이 없다(`Permission ... denied`, 403). 푸시로 배포하려면 `repairer5812/ckc3705-me` Settings → Collaborators에 `kcai3705-lgtm`을 Write로 추가하고 초대를 수락하거나, Pickle의 GitHub 연결을 `repairer5812` 계정으로 다시 해야 한다.
+> 2026-12-11 확인: 작업 환경에서 `git push`로 올리면 저장소 쓰기 권한이 없어 403이 날 수 있다. 그때는 위 2번(GitHub 웹 업로드) 경로로 같은 파일을 올리면 된다.
 
 ## 1-1. GEO(AI 검색·추천) 파일
 
