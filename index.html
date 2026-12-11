@@ -16,6 +16,92 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TaskMandate — per-task authorization for AI agents">
 <meta name="twitter:description" content="One task. One site. Bounded time and actions. Verified by the website itself, without calling anyone.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ckc3705.me/#organization",
+      "name": "AI Future Education Lab",
+      "alternateName": "인공지능(AI)미래교육연구소",
+      "url": "https://ckc3705.me/",
+      "email": "hello@ckc3705.me",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Seoul",
+        "addressCountry": "KR"
+      },
+      "sameAs": [
+        "https://github.com/repairer5812/task-mandate"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ckc3705.me/#software",
+      "name": "TaskMandate",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "description": "TaskMandate is an open protocol and developer toolkit that delegates exactly one task on one website to an AI agent — bounded in time and action count — and lets the website verify that permission on its own, on every request. SD-JWT VC, RFC 9421 HTTP Message Signatures (Web Bot Auth), Ed25519.",
+      "url": "https://ckc3705.me/",
+      "version": "0.3.0",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "codeRepository": "https://github.com/repairer5812/task-mandate",
+      "softwareHelp": "https://github.com/repairer5812/task-mandate/blob/main/docs/INTEGRATION.md",
+      "author": { "@id": "https://ckc3705.me/#organization" },
+      "publisher": { "@id": "https://ckc3705.me/#organization" },
+      "keywords": "AI agent authorization, task-scoped delegation, SD-JWT VC, RFC 9421 HTTP Message Signatures, Web Bot Auth, Ed25519"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ckc3705.me/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is TaskMandate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TaskMandate is an open protocol and developer toolkit that delegates exactly one task on one website to an AI agent. The mandate names one origin, one task, one time window and an optional action budget, and the website verifies it on every request by itself — offline, without calling anyone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is TaskMandate different from OAuth scopes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An OAuth token is granted per app and per account, carries broad scopes and stays valid until someone revokes it. A mandate is granted per task: it is bound to one origin and one task type, expires on its own after minutes, and can be capped with maxActions. The rest of the account never becomes reachable, and the site learns what the agent was actually hired to do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the website need to call an auth server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Verification is local and deterministic: the site checks both signatures, the audience, the task, the time window and the action counter against its own store, then allows the request or returns one reason code. There is no issuer call and no network round trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which standards does it use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mandate is an SD-JWT VC signed by the person's own key. Each request carries an HTTP Message Signature (RFC 9421) under the Web Bot Auth tag, with the mandate in an Agent-Mandate header. Keys are Ed25519 JWKs identified by RFC 7638 SHA-256 thumbprints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it ready for production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. TaskMandate is version 0.3, a research preview published under Apache-2.0. It deliberately leaves out real identity enrolment and payments, online revocation (a stopped delegation stays usable until it expires), general browser automation, and an independent security audit. Read Before you deploy in the repository first."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#0a0c10;
@@ -182,6 +268,7 @@
       <a href="#enforce">Enforcement</a>
       <a href="#packages">Packages</a>
       <a href="#status">Status</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a class="btn primary" href="https://github.com/repairer5812/task-mandate">GitHub</a>
   </div>
@@ -447,6 +534,37 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
         <div>
           <strong>Deployment note for integrators.</strong>
           <p style="margin-top:6px">Action limits and task checks apply only on routes that set <code>requireTask</code>, and <code>trustedIssuers</code> is empty by default. Read <em>Before you deploy</em> in the repository before putting this in front of real users.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>What people ask before they integrate it.</h2>
+      <p class="sub">
+        Short answers to the questions that decide whether a mandate fits: how it differs from an OAuth
+        scope, what the website has to run, and what version 0.3 does not do yet.
+      </p>
+      <div class="grid g2" style="margin-top:34px">
+        <div class="card">
+          <h3>What is TaskMandate?</h3>
+          <p>TaskMandate is an open protocol and developer toolkit that delegates exactly one task on one website to an AI agent. The mandate names one origin, one task, one time window and an optional action budget, and the website verifies it on every request by itself — offline, without calling anyone.</p>
+        </div>
+        <div class="card">
+          <h3>How is TaskMandate different from OAuth scopes?</h3>
+          <p>An OAuth token is granted per app and per account, carries broad scopes and stays valid until someone revokes it. A mandate is granted per task: it is bound to one origin and one task type, expires on its own after minutes, and can be capped with <code>maxActions</code>. The rest of the account never becomes reachable, and the site learns what the agent was actually hired to do.</p>
+        </div>
+        <div class="card">
+          <h3>Does the website need to call an auth server?</h3>
+          <p>No. Verification is local and deterministic: the site checks both signatures, the audience, the task, the time window and the action counter against its own store, then allows the request or returns one reason code. There is no issuer call and no network round trip.</p>
+        </div>
+        <div class="card">
+          <h3>Which standards does it use?</h3>
+          <p>The mandate is an SD-JWT VC signed by the person's own key. Each request carries an HTTP Message Signature (RFC 9421) under the Web Bot Auth tag, with the mandate in an <code>Agent-Mandate</code> header. Keys are Ed25519 JWKs identified by RFC 7638 SHA-256 thumbprints.</p>
+        </div>
+        <div class="card">
+          <h3>Is it ready for production?</h3>
+          <p>Not yet. TaskMandate is version 0.3, a research preview published under Apache-2.0. It deliberately leaves out real identity enrolment and payments, online revocation (a stopped delegation stays usable until it expires), general browser automation, and an independent security audit. Read <em>Before you deploy</em> in the repository first.</p>
         </div>
       </div>
     </section>

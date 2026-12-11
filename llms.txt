@@ -1,0 +1,77 @@
+# TaskMandate
+
+> TaskMandate is an open protocol and developer toolkit that delegates exactly one task on one website to an AI agent — bounded in time and action count — and lets the website verify that permission on its own, on every request.
+
+TaskMandate is published by AI Future Education Lab (인공지능(AI)미래교육연구소), Seoul, Republic of Korea, under the Apache License 2.0. The current release is version 0.3.0, a research preview.
+
+## What problem it solves
+
+When software acts for a person today, it does so with a credential that was never scoped to the job: an API key that opens every endpoint, an OAuth token with broad scopes and a long life, or a browser session that is simply the whole account. The person hands over more authority than the task needs, and the website has no way to tell what the agent was actually hired to do.
+
+A mandate replaces account-level authority with task-level authority:
+
+- Bound to one site origin and one task type
+- Expires on its own — chunks of minutes, renewed while the task runs
+- Optional action budget, for example `maxActions: 1`
+- The site refuses out-of-scope requests with a reason code
+
+## How it works
+
+1. Person — signs a mandate (a compact SD-JWT VC) naming the agent's public key, the site, the task, the expiry and an optional action limit.
+2. Agent — signs every request with its own key using HTTP Message Signatures (RFC 9421, Web Bot Auth tag) and sends the mandate in an `Agent-Mandate` header.
+3. Website — verifies signatures, audience, task, clock and counters against its own store. No issuer call, no network check; verification is local and deterministic.
+
+## Packages
+
+Six packages are published on npm at version 0.3.0:
+
+- `@task-mandate/core` — issuing and verifying mandates, person attestations, renewal planning, the `Store` interface and an in-memory store. WebCrypto only, no I/O.
+- `@task-mandate/agent` — `signRequest`, `mandatedFetch` and the long-task `Renewer`. Runs in browsers, Cloudflare Workers and Node.js.
+- `@task-mandate/hono` — the `taskMandate` middleware for Hono, including action refunds on failure.
+- `@task-mandate/cli` — the `tm` command: keys, issuing, inspecting and renewing.
+- `@task-mandate/store-conformance` — a Vitest suite for checking your own `Store` implementation.
+- `@task-mandate/store-pg` — PostgreSQL `Store` and the pilot online store.
+
+## Standards
+
+- SD-JWT VC — the mandate is a verifiable credential the person signs; the signature is checked with the principal's own key.
+- RFC 9421 · Web Bot Auth — each request carries an HTTP Message Signature under the Web Bot Auth tag, so the signature covers the request that was actually sent.
+- Ed25519 & JWK thumbprints — keys are Ed25519 JWKs; identifiers are RFC 7638 SHA-256 thumbprints, so nothing has to be registered anywhere to be named.
+
+## What the website can check
+
+Every check is local. A failed check returns one reason code.
+
+- Audience — `AUD_MISMATCH`
+- Task — `TASK_NOT_ALLOWED`
+- Time window — `NOT_YET_VALID`, `EXPIRED`, `LIFETIME_TOO_LONG`
+- Action budget — `LIMIT_EXCEEDED`
+- Request signature — `SIG_MISSING`, `SIG_INVALID`, `KEY_MISMATCH`
+- Replay — `REPLAY`
+- Issuer trust — `ISSUER_NOT_TRUSTED`
+- Person attestation — `PERSON_REQUIRED`, `PERSON_INVALID`
+- One active task per person — `SUPERSEDED`
+
+## Limitations
+
+TaskMandate is experimental code at version 0.3, a research preview. It is not a finished product.
+
+- No real identity enrolment and no payments.
+- No online revocation in v0 — a stopped delegation stays usable until it expires.
+- No general browser automation.
+- Automated review only; no independent security audit yet.
+- Action limits and task checks apply only on routes that set `requireTask`, and `trustedIssuers` is empty by default.
+- There is no hosted tier and no license fee; the public demo runs on a mock civil-service counter and files nothing for real.
+
+## License
+
+Apache License 2.0 — self-host it, fork it, ship it inside a product.
+
+## Links
+
+- [Website](https://ckc3705.me/): product page for TaskMandate
+- [Repository](https://github.com/repairer5812/task-mandate): source, issues, security policy
+- [Specification](https://github.com/repairer5812/task-mandate/blob/main/docs/SPEC.md)
+- [Integration guide](https://github.com/repairer5812/task-mandate/blob/main/docs/INTEGRATION.md)
+- [Live demo](https://task-mandate-demo.repairer5812.workers.dev/sim): voice-delegation flow against a mock counter
+- [Contact](mailto:hello@ckc3705.me): hello@ckc3705.me

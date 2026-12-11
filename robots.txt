@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# AI search and assistant crawlers — indexing and citation are welcome.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://ckc3705.me/sitemap.xml
