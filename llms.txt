@@ -21,6 +21,18 @@ A mandate replaces account-level authority with task-level authority:
 2. Agent — signs every request with its own key using HTTP Message Signatures (RFC 9421, Web Bot Auth tag) and sends the mandate in an `Agent-Mandate` header.
 3. Website — verifies signatures, audience, task, clock and counters against its own store. No issuer call, no network check; verification is local and deterministic.
 
+## Remote MCP server
+
+A public remote MCP server runs at `https://mcp.ckc3705.me/mcp` (Streamable HTTP, no authentication, no account). It exposes five tools:
+
+- `inspect_mandate` (read-only) — decode an SD-JWT VC mandate and summarise origin, task, expiry and action budget.
+- `verify_mandate` (read-only) — re-run the verifier locally over a mandate and a signed request; returns a decision and one reason code.
+- `list_reason_codes` (read-only) — the 22 reason codes the verifier can return, with the check each one names.
+- `issue_demo_mandate` (sandbox action) — issue a short-lived mandate with throwaway demo keys, plus a pre-signed sample request.
+- `simulate_counter_call` (sandbox action) — play a mandated request against `task-mandate-demo`, a mock civil-service counter.
+
+The server stores no personal data, keeps no account or conversation history, and files nothing for real. Documentation: https://ckc3705.me/mcp/
+
 ## Packages
 
 Six packages are published on npm at version 0.3.0:
@@ -70,6 +82,8 @@ Apache License 2.0 — self-host it, fork it, ship it inside a product.
 ## Links
 
 - [Website](https://ckc3705.me/): product page for TaskMandate
+- [MCP server documentation](https://ckc3705.me/mcp/): remote MCP endpoint, five tools, setup for Claude, ChatGPT and Perplexity, example prompts
+- [Privacy policy](https://ckc3705.me/privacy/): what the site and the MCP server do and do not collect
 - [Repository](https://github.com/repairer5812/task-mandate): source, issues, security policy
 - [Specification](https://github.com/repairer5812/task-mandate/blob/main/docs/SPEC.md)
 - [Integration guide](https://github.com/repairer5812/task-mandate/blob/main/docs/INTEGRATION.md)
