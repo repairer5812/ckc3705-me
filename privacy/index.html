@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — TaskMandate &amp; TaskMandate MCP</title>
+<meta name="description" content="Privacy policy for ckc3705.me, TaskMandate and the public TaskMandate MCP server at mcp.ckc3705.me. No accounts, no OAuth tokens, no conversation history and no personal data are stored or sold. Effective December 13, 2026.">
+<link rel="canonical" href="https://ckc3705.me/privacy/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TaskMandate">
+<meta property="og:title" content="Privacy Policy — TaskMandate &amp; TaskMandate MCP">
+<meta property="og:description" content="No accounts, no OAuth tokens, no conversation history and no personal data stored or sold. Effective December 13, 2026.">
+<meta property="og:url" content="https://ckc3705.me/privacy/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy — TaskMandate &amp; TaskMandate MCP">
+<meta name="twitter:description" content="No accounts, no OAuth tokens, no conversation history and no personal data stored or sold. Effective December 13, 2026.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy Policy — TaskMandate & TaskMandate MCP",
+  "url": "https://ckc3705.me/privacy/",
+  "dateModified": "2026-12-13",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "name": "TaskMandate", "url": "https://ckc3705.me/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Future Education Lab",
+    "alternateName": "인공지능(AI)미래교육연구소",
+    "url": "https://ckc3705.me/",
+    "email": "hello@ckc3705.me",
+    "address": { "@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR" }
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#0a0c10;
+    --bg-2:#0e1116;
+    --panel:#11151b;
+    --panel-2:#141922;
+    --line:#1f2630;
+    --line-2:#2a3340;
+    --tx:#e8ecf2;
+    --tx-2:#a4afbf;
+    --tx-3:#737f91;
+    --accent:#5eead4;
+    --accent-2:#8ab4ff;
+    --warn:#f2b866;
+    --deny:#ef7a7a;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 15% -10%,rgba(94,234,212,.10),transparent 60%),
+                     radial-gradient(800px 420px at 90% 0%,rgba(138,180,255,.09),transparent 60%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:rgba(10,12,16,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav nav{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--tx-2)}
+  .nav nav a{text-decoration:none}
+  .nav nav a:hover{color:var(--tx)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 15px;
+    font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);
+    background:var(--panel-2);color:var(--tx);transition:.15s ease;white-space:nowrap}
+  .btn:hover{border-color:#3a4657;transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#062a25;border-color:transparent}
+  .btn.primary:hover{background:#7df0dd}
+  .btn.ghost{background:transparent}
+
+  /* hero */
+  .hero{padding:88px 0 64px}
+  .badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--tx-2);
+    border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:6px 13px}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;letter-spacing:-.03em;margin:24px 0 0;font-weight:680}
+  h1 .grad{background:linear-gradient(96deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(17px,2vw,19.5px);color:var(--tx-2);max-width:44em;margin:22px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .stat{flex:1 1 180px;padding:18px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:20px;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--tx-3)}
+
+  /* sections */
+  section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 14px}
+  h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2;letter-spacing:-.025em;margin:0;font-weight:660}
+  h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em;font-weight:640}
+  .sub{color:var(--tx-2);max-width:46em;margin:16px 0 0}
+  .grid{display:grid;gap:18px;margin-top:38px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card p{margin:8px 0 0;color:var(--tx-2);font-size:15px}
+  ul.plain{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+  ul.plain li{padding:6px 0 6px 24px;position:relative;color:var(--tx-2)}
+  ul.plain li::before{position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:13px}
+  .bad li::before{content:"×";color:var(--deny);font-weight:700}
+  .good li::before{content:"✓";color:var(--accent);font-weight:700}
+
+  pre{background:#070a0d;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+    overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin:18px 0 0;color:#cfd8e3}
+  .card pre{font-size:12.5px;white-space:pre-wrap;word-break:break-word;padding:15px 16px;line-height:1.65}
+  code{font-family:var(--mono);font-size:.92em}
+  p code,li code,td code{background:rgba(255,255,255,.06);border:1px solid var(--line);
+    border-radius:5px;padding:1px 5px;color:#d7e2ee}
+
+  table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14.5px}
+  th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx-3);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+  td{color:var(--tx-2)}
+  td:first-child{color:var(--tx);white-space:normal}
+  tbody tr:last-child td{border-bottom:0}
+  .tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;background:var(--panel)}
+  .tbl-wrap td,.tbl-wrap th{border-bottom:1px solid var(--line)}
+  .tbl-wrap table{margin:0}
+
+  .note{display:flex;gap:14px;align-items:flex-start;background:rgba(242,184,102,.07);
+    border:1px solid rgba(242,184,102,.28);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+  .note strong{color:var(--warn)}
+  .note p{margin:0;color:var(--tx-2);font-size:14.5px}
+
+  .ko{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .ko p{color:var(--tx-2);margin:10px 0 0;font-size:15px}
+
+  footer{border-top:1px solid var(--line);background:var(--bg-2);padding:48px 0 40px;margin-top:0}
+  .foot{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start}
+  .foot .col h4{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3);margin:0 0 12px;font-weight:650}
+  .foot .col a{display:block;color:var(--tx-2);text-decoration:none;font-size:14.5px;padding:3px 0}
+  .foot .col a:hover{color:var(--tx)}
+  .legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13.5px;color:var(--tx-3)}
+  .legal .entity b{color:var(--tx-2);font-weight:600}
+
+  /* policy layout */
+  .crumb{font-family:var(--mono);font-size:13px;color:var(--tx-3);margin:0 0 20px}
+  .crumb a{color:var(--tx-2);text-decoration:none}
+  .crumb a:hover{color:var(--tx)}
+  .crumb span{color:var(--line-2);margin:0 7px}
+  .doc-hero{padding:56px 0 40px}
+  .policy{max-width:820px;margin:0 auto}
+  .policy h2{font-size:22px;letter-spacing:-.015em;margin-top:0}
+  .policy p{color:var(--tx-2);margin:14px 0 0}
+  .policy ul{margin:14px 0 0;padding-left:22px;color:var(--tx-2);font-size:15px}
+  .policy li{padding:4px 0}
+  .policy .sec{border-top:1px solid var(--line);padding-top:34px;margin-top:34px}
+  .policy .sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .num-h{display:flex;align-items:baseline;gap:12px}
+  .num-h .n{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:650;flex:none}
+  .summary{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;margin-top:34px}
+  .summary h3{font-size:15px;letter-spacing:.02em}
+  .summary ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+  .summary li{padding:7px 0 7px 26px;position:relative;color:var(--tx-2);border-top:1px solid var(--line)}
+  .summary li:first-child{border-top:0}
+  .summary li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--accent);font-weight:700;font-size:13px}
+  .summary li.no::before{content:"×";color:var(--deny)}
+  .tocbox{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-top:30px}
+  .tocbox h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);font-weight:650}
+  .tocbox ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:14.5px;color:var(--tx-2)}
+  .tocbox li{padding:3px 0;break-inside:avoid}
+  .tocbox a{text-decoration:none;color:var(--tx-2)}
+  .tocbox a:hover{color:var(--tx)}
+  .meta-line{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--tx-3);margin-top:18px}
+  .meta-line b{color:var(--tx-2);font-weight:600}
+  @media(max-width:720px){
+    .nav nav{display:none}
+    .hero,.doc-hero{padding:44px 0 34px}
+    section{padding:44px 0}
+    .stat{border-right:0;border-bottom:1px solid var(--line)}
+    .stat:last-child{border-bottom:0}
+    .tocbox ol{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M16 8.5l6 2.6v5.2c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8v-5.2l6-2.6z" stroke="#5eead4" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M13.4 16.1l1.9 1.9 3.5-3.6" stroke="#8ab4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TaskMandate</span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/mcp/">MCP server</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/repairer5812/task-mandate">Repository</a>
+    </nav>
+    <a class="btn primary" href="mailto:hello@ckc3705.me">Contact</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="doc-hero" style="border-top:0">
+      <p class="crumb"><a href="/">ckc3705.me</a><span>/</span>privacy</p>
+      <span class="badge"><span class="dot"></span> effective December 13, 2026</span>
+      <h1>Privacy Policy <br><span class="grad">TaskMandate &amp; TaskMandate MCP</span></h1>
+      <p class="lede">
+        This policy explains what happens to information when you visit <b>ckc3705.me</b>, read the
+        TaskMandate documentation, or use the public remote MCP server at <b>mcp.ckc3705.me</b>. The short
+        version: the service is built to verify signatures, not to collect people. There are no accounts,
+        no OAuth tokens, no conversation history and no stored personal data.
+      </p>
+      <div class="meta-line">
+        <div><b>Operator</b> AI Future Education Lab (인공지능(AI)미래교육연구소)</div>
+        <div><b>Location</b> Seoul, Republic of Korea</div>
+        <div><b>Contact</b> <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a></div>
+      </div>
+
+      <div class="summary">
+        <h3>In one paragraph</h3>
+        <ul>
+          <li>No sign-up, no account, no login and no OAuth token — for the website or the MCP server</li>
+          <li>No conversation history, prompt log or usage profile is kept</li>
+          <li>Mandates and requests sent to the MCP server are processed in memory and discarded</li>
+          <li class="no">No personal data is sold, rented or shared for advertising</li>
+          <li class="no">No analytics, tracking cookies or advertising identifiers</li>
+        </ul>
+      </div>
+
+      <div class="tocbox">
+        <h4>Contents</h4>
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#scope">What this policy covers</a></li>
+          <li><a href="#not-collected">What we do not collect</a></li>
+          <li><a href="#mcp">The MCP server</a></li>
+          <li><a href="#sandbox">Sandbox demo data</a></li>
+          <li><a href="#hosting">Hosting and infrastructure logs</a></li>
+          <li><a href="#cookies">Cookies and analytics</a></li>
+          <li><a href="#sharing">Sharing and disclosure</a></li>
+          <li><a href="#transfers">International transfers</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#rights">Your rights and inquiries</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="policy">
+
+        <div class="sec" id="who">
+          <div class="num-h"><span class="n">01</span><h2>Who we are</h2></div>
+          <p>
+            TaskMandate is published by <b>AI Future Education Lab</b> (인공지능(AI)미래교육연구소), a sole
+            proprietorship registered in the Republic of Korea with its place of business in Seoul. In this
+            policy, “we”, “us” and “our” mean that operator; “you” means the person visiting the site or
+            calling the server.
+          </p>
+          <p>
+            For any question about this policy or about information handled by the service, write to
+            <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>.
+            That address reaches the operator directly.
+          </p>
+        </div>
+
+        <div class="sec" id="scope">
+          <div class="num-h"><span class="n">02</span><h2>What this policy covers</h2></div>
+          <p>This policy applies to three things, and only these three:</p>
+          <ul>
+            <li>The static website <code>ckc3705.me</code>, including <code>/mcp/</code>, <code>/privacy/</code> and <code>llms.txt</code></li>
+            <li>The public remote MCP server at <code>https://mcp.ckc3705.me/mcp</code> and its five tools</li>
+            <li>The public demo at <code>task-mandate-demo.repairer5812.workers.dev</code></li>
+          </ul>
+          <p>
+            It does not cover the source code you download and run yourself, or any third-party assistant,
+            website or platform you use to reach these services. Those are governed by their own policies.
+          </p>
+        </div>
+
+        <div class="sec" id="not-collected">
+          <div class="num-h"><span class="n">03</span><h2>What we do not collect</h2></div>
+          <p>
+            The service has no account system, so there is nothing to sign up for and no profile to fill in.
+            We do not ask for, and do not store, any of the following:
+          </p>
+          <div class="tbl-wrap" style="margin-top:24px">
+            <table>
+              <thead><tr><th>Item</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Name, email or phone number</td><td>Not collected. No form asks for them, and no tool uses them.</td></tr>
+                <tr><td>Accounts, passwords, OAuth tokens</td><td>Not collected. The MCP server requires no authentication and issues no token.</td></tr>
+                <tr><td>Conversation history or prompts</td><td>Not collected. We never see your conversation with an assistant; only the tool arguments you send reach the server.</td></tr>
+                <tr><td>Payment or card details</td><td>Not collected. The service is free and takes no payment.</td></tr>
+                <tr><td>Location, contacts, device files</td><td>Not collected. No tool has access to them.</td></tr>
+                <tr><td>Advertising identifiers, tracking cookies</td><td>Not collected. See section 07.</td></tr>
+                <tr><td>Biometrics or government identifiers</td><td>Not collected. The sandbox performs no identity verification.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <div>
+              <strong>The one thing to avoid sending.</strong>
+              <p style="margin-top:6px">The MCP server is a public, unauthenticated endpoint. Do not paste
+              real personal data, passwords, private keys, national ID numbers, card numbers or production
+              credentials into it. It is designed to receive test mandates and synthetic demo values only,
+              and it discards whatever it receives.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec" id="mcp">
+          <div class="num-h"><span class="n">04</span><h2>The MCP server</h2></div>
+          <p>
+            The remote MCP server is stateless with respect to people. A tool call carries a mandate, a
+            signed request or a task description; the server checks it against the TaskMandate rules,
+            returns a decision or a summary, and keeps no copy. There is no database behind the endpoint, no
+            queue, and no per-user record.
+          </p>
+          <h3 style="margin-top:24px">What is processed, and for how long</h3>
+          <div class="tbl-wrap" style="margin-top:20px">
+            <table>
+              <thead><tr><th>Data</th><th>Why</th><th>Retention</th></tr></thead>
+              <tbody>
+                <tr><td>Mandate string</td><td>Decoded and verified to produce the answer</td><td>In memory for the duration of the call</td></tr>
+                <tr><td>Signed request (method, URL, headers, optional body)</td><td>Signature, digest and claim checks</td><td>In memory for the duration of the call</td></tr>
+                <tr><td>Sandbox session (demo keys, issued mandate, action counter)</td><td>So the demo tools can be used in sequence</td><td>In memory only, for the session lifetime, at most 15 minutes, then discarded</td></tr>
+                <tr><td>Client IP address</td><td>Per-IP rate limiting on a public endpoint</td><td>A short-lived counter; not written to a persistent log or used to build a profile</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            A sandbox session is the only state the server holds, and it belongs to one run of the demo
+            rather than to a person. It is not linked to an identity, cannot be recovered after it expires,
+            and is never shared between callers.
+          </p>
+        </div>
+
+        <div class="sec" id="sandbox">
+          <div class="num-h"><span class="n">05</span><h2>Sandbox demo data</h2></div>
+          <p>The demo tools are explicitly synthetic, and this is what that means in practice:</p>
+          <ul>
+            <li><b>Keys.</b> <code>issue_demo_mandate</code> generates a demo principal key and a demo agent key for the session and discards them when it ends. They are not tied to any real identity and are not trusted by any production verifier.</li>
+            <li><b>Counter.</b> <code>simulate_counter_call</code> sends the request to <code>task-mandate-demo</code>, a mock civil-service counter. It returns a receipt number marked as unfiled. No application is submitted to any authority, and no fee is charged or payable.</li>
+            <li><b>No real authority.</b> Nothing in the flow reaches a government portal, a bank, a ticketing system or any other live service.</li>
+            <li><b>Nothing personal is needed.</b> The demo works with placeholder values such as a court name and a task type. There is no reason to supply a name, a resident number, an address or a contact detail.</li>
+          </ul>
+          <p>
+            If you do include real information in a test, we still do not store it — but the request does
+            pass through third-party infrastructure on its way to us (section 06), so the safe habit is to
+            keep the demo synthetic.
+          </p>
+        </div>
+
+        <div class="sec" id="hosting">
+          <div class="num-h"><span class="n">06</span><h2>Hosting and infrastructure logs</h2></div>
+          <p>
+            The site and the server run on managed infrastructure rather than on servers we operate:
+          </p>
+          <ul>
+            <li><b>Static site</b> — GitHub Pages serves <code>ckc3705.me</code> from a public repository.</li>
+            <li><b>MCP server and demo</b> — Cloudflare Workers run <code>mcp.ckc3705.me</code> and the public demo.</li>
+            <li><b>Mail</b> — <code>hello@ckc3705.me</code> is forwarded to the operator's mailbox by the domain registrar's forwarding service.</li>
+          </ul>
+          <p>
+            These providers keep their own standard, transient infrastructure logs — typically a request
+            line, a timestamp, status and an IP address — for security, abuse prevention, reliability and,
+            where applicable, legal compliance. Those logs are generated and retained under each provider's
+            policy, not ours. We do not export them into a profile, combine them with other data, or use
+            them to identify or track individual visitors.
+          </p>
+          <p>
+            If you write to <code>hello@ckc3705.me</code>, your message and address are handled by the mail
+            provider so the message can be delivered, and are kept in the mailbox only as long as needed to
+            answer you.
+          </p>
+        </div>
+
+        <div class="sec" id="cookies">
+          <div class="num-h"><span class="n">07</span><h2>Cookies and analytics</h2></div>
+          <p>
+            The site sets no cookies of its own and loads no analytics, advertising or session-recording
+            script. There are no tracking pixels and no third-party embeds that profile you. Pages are plain
+            HTML, CSS and inline SVG, so the site works the same way with scripts disabled.
+          </p>
+          <p>
+            A hosting or CDN provider may set a strictly functional or security-related cookie at the
+            network edge; that is controlled by the provider and is not used by us to identify anyone.
+          </p>
+        </div>
+
+        <div class="sec" id="sharing">
+          <div class="num-h"><span class="n">08</span><h2>Sharing and disclosure</h2></div>
+          <p>
+            We do not sell, rent or trade personal information, and we do not share it for advertising or
+            cross-context behavioural targeting. Because we hold no personal data of our own, the only
+            sharing that occurs is with the infrastructure providers named in section 06, which process
+            requests on our behalf so the service can work.
+          </p>
+          <p>
+            We may disclose information if we are legally required to, for example in response to a valid
+            request from a competent authority — and where we are permitted to, we will say so on this page.
+          </p>
+        </div>
+
+        <div class="sec" id="transfers">
+          <div class="num-h"><span class="n">09</span><h2>International transfers</h2></div>
+          <p>
+            The operator is based in the Republic of Korea. The hosting providers used to run the site, the
+            MCP server and the demo operate globally, so a request made from any country may be handled
+            outside it. No personal data is transferred for its own sake: what crosses a border is the
+            technical request needed to answer a tool call, as described in sections 04 and 06.
+          </p>
+        </div>
+
+        <div class="sec" id="security">
+          <div class="num-h"><span class="n">10</span><h2>Security</h2></div>
+          <p>
+            Traffic to the site, the MCP server and the demo is encrypted with HTTPS. The server exposes
+            five tools, none of which reaches a database, a filesystem or an external service on your
+            behalf, which keeps the attack surface small and the data it could expose close to nothing.
+          </p>
+          <p>
+            No internet service can promise perfect security, and TaskMandate is a research preview
+            without an independent security audit. Send only what a test needs, and report a suspected
+            vulnerability to <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>
+            rather than testing against data that matters.
+          </p>
+        </div>
+
+        <div class="sec" id="rights">
+          <div class="num-h"><span class="n">11</span><h2>Your rights and inquiries</h2></div>
+          <p>
+            Depending on where you live, you may have the right to be informed about how your information
+            is processed, to access, correct or delete it, to restrict or object to processing, and to
+            complain to a supervisory authority. Under the Korean Personal Information Protection Act these
+            include the rights to access, correct, delete and suspend processing of your personal
+            information.
+          </p>
+          <p>
+            In practice there is usually nothing to act on: the service keeps no personal record to look
+            up, correct or erase, and sandbox sessions expire on their own within minutes. If you believe
+            something of yours was handled by the service anyway, write to
+            <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>
+            with what you sent, roughly when, and what you want done. We will confirm what we can and
+            answer within 30 days. There is no charge for a request.
+          </p>
+          <p>
+            You can also contact the operator at the address in section 01. If you are not satisfied with
+            the answer, you may raise the matter with the relevant data protection authority — in Korea,
+            the Personal Information Protection Commission.
+          </p>
+        </div>
+
+        <div class="sec" id="children">
+          <div class="num-h"><span class="n">12</span><h2>Children</h2></div>
+          <p>
+            The service is a developer tool. It is not directed to children, is not designed for them, and
+            does not knowingly collect information from them. Because no account or personal data is
+            collected at all, there is no separate children's data set to manage.
+          </p>
+        </div>
+
+        <div class="sec" id="changes">
+          <div class="num-h"><span class="n">13</span><h2>Changes to this policy</h2></div>
+          <p>
+            This policy may change when the service does — for example if a tool starts handling something
+            new. The effective date at the top of this page always states the current version, and a change
+            that affects what is collected will be described here before it takes effect. Continuing to use
+            the site or the server after a change means you accept the updated policy.
+          </p>
+          <p style="color:var(--tx-3);font-size:14px">
+            Effective December 13, 2026. First published on this date.
+          </p>
+        </div>
+
+        <div class="sec" id="contact">
+          <div class="num-h"><span class="n">14</span><h2>Contact</h2></div>
+          <p>
+            AI Future Education Lab (인공지능(AI)미래교육연구소)<br>
+            Seoul, Republic of Korea<br>
+            <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>
+          </p>
+          <p style="color:var(--tx-3);font-size:14px">
+            For technical questions about the server, see the
+            <a href="/mcp/" style="color:var(--accent);text-decoration:none">MCP documentation</a> and the
+            <a href="https://github.com/repairer5812/task-mandate" style="color:var(--accent);text-decoration:none">repository</a>.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ko">
+      <div class="policy">
+        <p class="eyebrow">국문 요약</p>
+        <h2>개인정보처리방침 요약</h2>
+        <div class="ko" style="margin-top:24px">
+          <p>
+            이 서비스는 <b>AI 미래교육연구소(인공지능(AI)미래교육연구소, 서울)</b>가 운영하는
+            TaskMandate 웹사이트(<b>ckc3705.me</b>)와 공개 원격 MCP 서버(<b>mcp.ckc3705.me</b>)에 적용됩니다.
+          </p>
+          <p>
+            회원가입·로그인·OAuth 인증이 없고, 대화 내용이나 이용 기록, 개인정보를 <b>수집하거나 저장하지 않으며
+            판매하지 않습니다.</b> MCP 서버로 보낸 위임장과 서명된 요청은 응답을 계산하는 동안 메모리에서만 처리되고
+            바로 폐기됩니다. 데모 세션(모의 키·발급된 위임장)은 최대 15분간 메모리에만 남았다가 사라집니다.
+            접속 IP는 과다 요청을 막는 용도로만 짧게 쓰이고 별도 기록으로 남지 않습니다.
+          </p>
+          <p>
+            데모 도구는 <b>모의 키와 모의 민원 창구</b>만 사용합니다. 실제 개인정보, 비밀번호, 개인키, 주민등록번호,
+            카드번호, 운영 자격증명은 입력하지 마세요. 실제 기관에 접수되거나 결제되는 일은 없습니다.
+          </p>
+          <p>
+            사이트와 서버는 GitHub Pages·Cloudflare Workers에서 운영되며, 각 사업자는 보안·장애 대응을 위한
+            일시적 인프라 로그를 자체 정책에 따라 보관합니다. 사이트에는 분석·광고 쿠키가 없습니다.
+          </p>
+          <p>
+            문의·열람·삭제 요청은 <a href="mailto:hello@ckc3705.me" style="color:var(--accent);text-decoration:none">hello@ckc3705.me</a>
+            로 보내 주세요. 시행일은 2026년 12월 13일입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="col" style="max-width:300px">
+        <div class="brand" style="font-size:15px;margin-bottom:12px">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:22px;height:22px">
+            <rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.6"/>
+            <path d="M16 8.5l6 2.6v5.2c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8v-5.2l6-2.6z" stroke="#5eead4" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span>TaskMandate</span>
+        </div>
+        <p style="color:var(--tx-3);font-size:13.5px;margin:0">
+          An open protocol for per-task, per-site delegation of work to AI agents.
+        </p>
+      </div>
+      <div class="col">
+        <h4>Project</h4>
+        <a href="https://github.com/repairer5812/task-mandate">Repository</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/docs/SPEC.md">Specification</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/docs/INTEGRATION.md">Integration guide</a>
+        <a href="https://github.com/repairer5812/task-mandate/blob/main/SECURITY.md">Security policy</a>
+      </div>
+      <div class="col">
+        <h4>Documentation</h4>
+        <a href="/">Home</a>
+        <a href="/mcp/">MCP server</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <div class="col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@ckc3705.me">hello@ckc3705.me</a>
+        <h4 style="margin-top:18px">Demo</h4>
+        <a href="https://task-mandate-demo.repairer5812.workers.dev/sim">Voice delegation</a>
+      </div>
+    </div>
+    <div class="legal">
+      <div class="entity">
+        © 2026 <b>AI Future Education Lab</b> (인공지능(AI)미래교육연구소) · Seoul, Republic of Korea
+      </div>
+      <div>TaskMandate is released under the Apache License 2.0.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
