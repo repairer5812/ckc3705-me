@@ -79,6 +79,16 @@ TaskMandate is experimental code at version 0.3, a research preview. It is not a
 
 Apache License 2.0 — self-host it, fork it, ship it inside a product.
 
+## Agentic assistant (Open Agentic Web)
+
+The site publishes its own agent network and runs it in the visitor's browser: no account, and the visitor brings their own model key.
+
+- Manifest: https://ckc3705.me/agent-manifest.json
+- Network: `taskmandate` (front agent `taskmandate_guide`, verifier specialist `mandate_verifier`), network URL https://ckc3705.me/taskmandate
+- Site actions: `get_taskmandate_overview`, `list_reason_codes`, `lookup_reason_code`, `get_mcp_setup`, `get_sandbox_state`, `check_demo_scenario`, `explain_verdict`, `set_demo_scenario`, `submit_demo_request`
+- The assistant answers from the facts this site publishes, and can run the verifier's check order in a rules-only sandbox on the home page ("Verifier sandbox"). The sandbox performs no cryptography, keeps no store, files nothing, and returns synthetic receipts marked not filed.
+- Another agent site that calls this network gets no site actions: its assistant should point visitors to this page.
+
 ## Links
 
 - [Website](https://ckc3705.me/): product page for TaskMandate

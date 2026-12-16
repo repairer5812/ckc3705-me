@@ -1,0 +1,85 @@
+{
+  "brand": "TaskMandate Assistant",
+  "networks": [
+    {
+      "name": "taskmandate",
+      "front_man": "taskmandate_guide",
+      "hocon": "./taskmandate.network.json",
+      "description": "Ask what TaskMandate is, which reason code a verifier returns, how to connect its MCP server, and run the verifier's checks in the sandbox below the chat.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is TaskMandate, and what does a mandate carry that an OAuth token does not?",
+        "Which reason code comes back when a mandate was issued for another site, and what should the agent do about it?",
+        "A ten-minute mandate for https://court.example, with a signature and one action allowed, arrives at https://ckc3705.me. What would the verifier say?",
+        "Put that case in the sandbox and run one request against the mock counter, then run it once more.",
+        "How do I add the MCP server to Claude, and which tools does it have?",
+        "Can you file my real civil-service application with a mandate?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site names no partner site, so the runtime calls no other origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "taskmandate",
+    "front_man": "taskmandate_guide",
+    "available": false,
+    "reason": "This is a static bundle; the TaskMandate MCP server at mcp.ckc3705.me is a separate service, and a public MCP facade for this network would need an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "taskmandate",
+        "front_man": "taskmandate_guide",
+        "aliases": [
+          "taskmandate",
+          "taskmandate_guide"
+        ],
+        "url": "taskmandate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_taskmandate_overview",
+      "list_reason_codes",
+      "lookup_reason_code",
+      "get_mcp_setup",
+      "get_sandbox_state",
+      "check_demo_scenario",
+      "explain_verdict",
+      "set_demo_scenario",
+      "submit_demo_request"
+    ]
+  }
+}

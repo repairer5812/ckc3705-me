@@ -248,6 +248,95 @@
     .stat{border-right:0;border-bottom:1px solid var(--line)}
     .stat:last-child{border-bottom:0}
   }
+
+  /* ---- assistant (agentic web layer) ---- */
+  .assistant-note{font-size:14px;color:var(--tx-3);margin:14px 0 0;max-width:54em}
+  #assistant-status{font-size:13px;color:var(--tx-2);margin:16px 0 0;font-family:var(--mono)}
+  #agent-app{
+    --ns-font:var(--sans);
+    --ns-bg:#0b0e13;
+    --ns-fg:#e8ecf2;
+    --ns-primary:#0f766e;
+    --ns-accent:#0f766e;
+    --ns-border:#242c37;
+    --ns-panelbg:#11151b;
+    --ns-msgbg:#151b24;
+    --ns-muted:#8b96a7;
+  }
+  .assistant-panels{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;margin-top:18px;align-items:start}
+  /* The runtime's agent cards are white; on this page their text would vanish. */
+  #agent-app .ns-anode{background:var(--ns-msgbg);border-color:var(--ns-border);color:var(--ns-fg)}
+  #agent-app .ns-anode:hover{border-color:var(--ns-primary)}
+  #agent-app .ns-anode .ns-arole,
+  #agent-app .ns-anode .ns-aaddr{color:var(--ns-muted)}
+  /* Before a conversation runs, the agent list holds one card: let it size to that. */
+  #agent-app [data-ns-slot="agents"]{max-height:560px;overflow:auto}
+  /* Set the height only once the runtime has mounted the chat. */
+  #agent-app.ns-composed-app [data-ns-slot="chat"]{height:560px}
+  /* The runtime gives the chat no background of its own. */
+  #agent-app .ns-chat{background:var(--ns-bg)}
+  /* Site-wide rules reach the runtime's own controls; undo the ones that break it. */
+  #agent-app input[type="checkbox"],
+  #agent-app input[type="radio"]{width:auto}
+  #agent-app .ns-header{flex-wrap:wrap}
+  #agent-app .ns-settings-body label{margin:4px 0;font-weight:400}
+  #agent-app .ns-w-label{font-family:inherit}
+  #agent-app .ns-widget label{margin:0}
+  #agent-app .ns-w-radio label,
+  #agent-app .ns-w-multi label,
+  #agent-app .ns-w-toggle{font-weight:400}
+  #agent-app .ns-w-toggle{font-size:13px}
+  #agent-app button{margin:0;font-family:inherit}
+  #agent-app .ns-w-choice{color:var(--ns-fg)}
+  #agent-app .ns-devtoggle:not(.on):hover,
+  #agent-app .ns-modal-close:hover{background:transparent}
+  #agent-app .ns-w-choice:disabled:hover{background:#11151b}
+  #agent-app .ns-consent{background:#1c1608}
+  #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status{display:none}
+  #agent-app .ns-msg{overflow-wrap:break-word}
+  #agent-app .ns-consent-actions{flex-wrap:wrap}
+  #agent-app .ns-consent-actions button{white-space:nowrap}
+  /* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app. */
+  body > dialog h2{margin:0 0 12px;font:700 1.2em var(--sans)}
+  body > dialog button{margin-right:8px;font-family:inherit;cursor:pointer}
+  .assistant-review{max-width:640px;width:88%;max-height:85vh;overflow:auto;border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;background:var(--panel);color:var(--tx);font:16px var(--sans)}
+  .assistant-review dl{display:grid;grid-template-columns:fit-content(40%) 1fr;gap:4px 16px;margin:14px 0}
+  .assistant-review dt{font-weight:600;color:var(--tx)}
+  .assistant-review dd{margin:0;overflow-wrap:anywhere;color:var(--tx-2)}
+  .assistant-review details{margin:14px 0}
+  .assistant-review summary{cursor:pointer;color:var(--tx-3);font-size:14px}
+  .assistant-review pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  .assistant-review .assistant-decline{background:transparent;color:inherit;border:1px solid currentColor}
+
+  /* ---- verifier sandbox ---- */
+  .sandbox{margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:26px}
+  .sandbox h3{font-size:17px;margin:10px 0 0}
+  .sandbox-lede{color:var(--tx-2);font-size:14.5px;margin:8px 0 0;max-width:54em}
+  .sandbox-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+  .sandbox-form label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--tx-3)}
+  .sandbox-form input[type="text"],
+  .sandbox-form select{background:#070a0d;border:1px solid var(--line-2);border-radius:8px;color:var(--tx);padding:9px 11px;font:14px var(--mono);width:100%}
+  .sandbox-form input[type="text"]:focus,
+  .sandbox-form select:focus{outline:2px solid rgba(94,234,212,.35);outline-offset:1px}
+  .sandbox-form .sandbox-check{flex-direction:row;align-items:center;gap:8px;font-size:13.5px;color:var(--tx-2)}
+  .sandbox-form .sandbox-check input{width:auto}
+  .sandbox-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+  .sandbox .btn{font-family:inherit;cursor:pointer}
+  .sandbox-result{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px}
+  .sandbox-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:12.5px;color:var(--tx-3);letter-spacing:.02em}
+  .sandbox-row b{font-size:15px;color:var(--tx);letter-spacing:-.01em}
+  .sandbox-row b[data-decision="deny"]{color:var(--deny)}
+  .sandbox-row b[data-decision="allow"]{color:var(--accent)}
+  .sandbox-row code{font-size:12.5px;color:var(--accent-2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .sandbox-checks{white-space:pre-line;font-size:12.5px;line-height:1.75;background:#070a0d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;color:var(--tx-2)}
+  .sandbox-note{font-size:12.5px;color:var(--tx-3);margin:0}
+
+  @media(max-width:760px){
+    .assistant-panels{grid-template-columns:1fr}
+    .assistant-review dl{grid-template-columns:1fr;gap:0}
+    .assistant-review dd{margin-bottom:8px}
+    .sandbox{padding:20px}
+  }
 </style>
 </head>
 <body>
@@ -269,6 +358,7 @@
       <a href="#packages">Packages</a>
       <a href="#status">Status</a>
       <a href="#faq">FAQ</a>
+      <a href="#assistant">Assistant</a>
       <a href="/mcp/">MCP</a>
     </nav>
     <a class="btn primary" href="https://github.com/repairer5812/task-mandate">GitHub</a>
@@ -605,6 +695,91 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
         </div>
       </div>
     </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <p class="eyebrow">Ask this site</p>
+      <h2 id="assistant-heading">Ask the TaskMandate assistant.</h2>
+      <p class="sub">
+        Ask what a mandate allows, which reason code a verifier returns for a request it refuses,
+        or how to connect the public MCP server. The assistant answers from this site's own pages,
+        and runs the verifier's checks below the chat.
+      </p>
+      <p class="assistant-note">
+        Your messages and the page data the assistant reads go to the LLM provider you choose in
+        the settings below, on your own key. Nothing is filed for real: the sandbox is a rules-only
+        preview with synthetic receipts, and it checks no signature.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page and the sandbox directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+
+      <div class="sandbox" id="sandbox">
+        <p class="panel-tag tag-good">Verifier sandbox · in-page, rules only</p>
+        <h3>Run the verifier's checks yourself.</h3>
+        <p class="sandbox-lede">
+          The preview compares the values a mandate and a request carry, in the order the verifier
+          checks them, and returns the first reason code that fails. It performs no cryptography
+          and keeps no store. A sandbox request spends one action of the budget and returns a
+          synthetic receipt marked not filed.
+        </p>
+        <form id="sandbox-form" class="sandbox-form" novalidate>
+          <label>Mandate audience
+            <input id="sandbox-mandate-audience" type="text" value="https://ckc3705.me" maxlength="200" spellcheck="false" autocomplete="off">
+          </label>
+          <label>Request origin
+            <input id="sandbox-request-origin" type="text" value="https://ckc3705.me" maxlength="200" spellcheck="false" autocomplete="off">
+          </label>
+          <label>Minutes left
+            <select id="sandbox-minutes">
+              <option>0</option>
+              <option>5</option>
+              <option selected>10</option>
+              <option>30</option>
+              <option>60</option>
+            </select>
+          </label>
+          <label>Mandate task
+            <select id="sandbox-mandate-task">
+              <option>read</option>
+              <option>reserve</option>
+            </select>
+          </label>
+          <label>Route requires
+            <select id="sandbox-route-task">
+              <option>read</option>
+              <option>reserve</option>
+              <option>none</option>
+            </select>
+          </label>
+          <label>maxActions
+            <select id="sandbox-max-actions">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+          </label>
+          <label class="sandbox-check"><input id="sandbox-signature" type="checkbox" checked> Signature sent with the request</label>
+          <div class="sandbox-actions">
+            <button class="btn primary" type="submit">Run the check</button>
+            <button class="btn" type="button" id="sandbox-request">Run one sandbox request</button>
+            <button class="btn ghost" type="button" id="sandbox-reset">Reset the sandbox</button>
+          </div>
+        </form>
+        <div class="sandbox-result">
+          <div class="sandbox-row"><span>Decision</span><b id="sandbox-decision" data-decision="allow">Allowed</b><code id="sandbox-code">no reason code</code></div>
+          <pre id="sandbox-checks" class="sandbox-checks"></pre>
+          <div class="sandbox-row"><span>Budget</span><b id="sandbox-budget">0 of 1 action(s) used</b></div>
+          <div class="sandbox-row"><span>Last request</span><b id="sandbox-receipt">No sandbox request has run.</b></div>
+          <p class="sandbox-note" id="sandbox-note">Rules only: the preview compares claim values in the verifier's order. It checks no signature cryptographically and keeps no store.</p>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -655,6 +830,8 @@ app.post(<span class="s">"/reserve"</span>, guard({ requireTask: { type: <span c
     </div>
   </div>
 </footer>
+
+<script type="module" src="site.js"></script>
 
 </body>
 </html>
