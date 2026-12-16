@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "taskmandate",
+  "front_man": "taskmandate_guide",
+  "available": false,
+  "reason": "This is a static bundle; the TaskMandate MCP server at mcp.ckc3705.me is a separate service, and a public MCP facade for this network would need an application host."
+}
