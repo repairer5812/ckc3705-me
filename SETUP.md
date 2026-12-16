@@ -74,7 +74,7 @@ node --test "tests/*.test.mjs"
 
 ### 배포 전에 꼭 볼 것
 
-1. **CORS 헤더**: 다른 에이전트 사이트가 `agent-manifest.json`·`taskmandate.network.json`을 읽으려면 `Access-Control-Allow-Origin: *`가 필요합니다. 2026-12-16 확인 결과 **GitHub Pages가 모든 응답에 이 헤더를 이미 붙입니다**(`curl -I https://ckc3705.me/` → `access-control-allow-origin: *`). 그래서 별도 프록시 없이 올려도 됩니다. 배포 후 `curl -I https://ckc3705.me/agent-manifest.json`으로 한 번 더 확인하세요.
+1. **CORS 헤더**: 다른 에이전트 사이트가 `agent-manifest.json`·`taskmandate.network.json`을 읽으려면 `Access-Control-Allow-Origin: *`가 필요합니다. 2026-12-16 확인 결과 **GitHub Pages가 모든 응답에 이 헤더를 이미 붙입니다**(`curl -I https://ckc3705.me/` → `access-control-allow-origin: *`). 그래서 별도 프록시 없이 올려도 됩니다. 배포 후 `curl -I https://ckc3705.me/agent-manifest.json`으로 한 번 더 확인하세요. GitHub Pages의 기본 Jekyll 빌드는 `.well-known/`처럼 점(.)으로 시작하는 폴더를 공개하지 않으므로 저장소 루트에 `.nojekyll`을 두어 그대로 서빙합니다.
 2. **LLM 키**: 방문자가 자기 키를 넣는 방식(BYOK)입니다. 사이트가 비용을 대지 않습니다. 기본 라우터는 Otari(`https://api.otari.ai/api/v1`, 모델 `alibaba/qwen3.8-flash`)입니다.
 3. **개인정보 표기**: 어시스턴트는 방문자의 메시지와 읽은 페이지 데이터를 방문자가 고른 LLM 제공자에게 보냅니다. `/privacy/` 02번 항목에 이 내용을 추가해 두었습니다.
 4. **CSP 헤더(선택)**: 스킬은 `runtime/sandbox-worker.js`에 `Content-Security-Policy` 헤더를 권장하지만 GitHub Pages는 임의 헤더를 설정할 수 없습니다. 빼도 동작에는 지장이 없고(로컬 적합성 검사 통과), 강화하려면 Cloudflare 같은 프론트를 둘 때 추가하세요.
