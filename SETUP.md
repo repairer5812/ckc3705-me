@@ -24,6 +24,69 @@
 - `robots.txt` — `OAI-SearchBot`·`GPTBot`·`ClaudeBot`·`PerplexityBot` 허용 명시.
 - `sitemap.xml` — `/llms.txt` 항목 추가.
 
+## 1-2. 에이전틱 웹 레이어 (2026-12-16 배포)
+
+Open Agentic Web 스펙(`cognizant-ai-labs/agentic-web`)에 맞춰 사이트에 에이전트 네트워크와 어시스턴트를 얹었습니다. 2026-12-16 GitHub Pages(`main`)에 배포했고 `https://ckc3705.me/agent-manifest.json`·`https://ckc3705.me/taskmandate.network.json`는 HTTP 200과 `access-control-allow-origin: *`로 응답합니다.
+
+| 항목 | 값 |
+| --- | --- |
+| 네트워크 | `taskmandate` (front agent `taskmandate_guide` + 검증 전문 `mandate_verifier`) |
+| 네트워크 URL | https://ckc3705.me/taskmandate |
+| 매니페스트 | `agent-manifest.json` (Otari 기본 라우터 + `byok_router`, `peer_policy` closed) |
+| 소스 HOCON | `taskmandate.hocon` → 빌드하면 `taskmandate.network.json` |
+| 액션 | `site-actions.js` + `js/` (읽기 6 · 쓰기 1 · 확인 필요 1, 아래 표) |
+| UI | `index.html`의 `#assistant` 섹션(채팅 + `#sandbox` 검증 샌드박스), `site.js`, 인라인 CSS |
+| 런타임 | `runtime/` — 스킬 배포본 그대로, 손대지 않음 |
+| 검사 | `tests/site.test.mjs` (Node 22, `node --test "tests/*.test.mjs"`) |
+
+### 액션
+
+| 액션 | 성격 | 하는 일 |
+| --- | --- | --- |
+| `get_taskmandate_overview` | 읽기 | 제품 소개·버전·라이선스·패키지 6종·표준·검사 항목·FAQ·링크·한계 |
+| `list_reason_codes` | 읽기 | 사유 코드 22종(검사 순서·조건·프로필·challenge/deny·대응), 프로필/결정 필터 |
+| `lookup_reason_code` | 읽기 | 코드 하나의 의미와 대응 |
+| `get_mcp_setup` | 읽기 | MCP 엔드포인트·툴 5종·Claude/ChatGPT/Perplexity 연결 절차 |
+| `get_sandbox_state` | 읽기 | 샌드박스 시나리오·판정·예산·마지막 영수증 |
+| `check_demo_scenario` | 읽기 | 사이트를 바꾸지 않고 검사 순서만 돌려 판정·사유 코드 반환 |
+| `explain_verdict` | 읽기 | 사유 코드 또는 allow의 의미 설명 |
+| `set_demo_scenario` | 쓰기 | 샌드박스에 사례를 넣고 결과 표시(예산 초기화, 페이지에서 되돌리기 가능) |
+| `submit_demo_request` | 확인 필요 | 모의 카운터에 요청 1건(행동 1회 소모, 합성 영수증·미제출) — 방문자 확인 다이얼로그 |
+
+샌드박스는 **규칙 비교만** 합니다. 서명을 암호학적으로 검증하지 않고, 저장소도 없고, 어디로도 보내지 않습니다. 영수증은 `MOCK-SANDBOX-N · synthetic, not filed`로 표시됩니다.
+
+### 다시 빌드·검사하기
+
+Node.js 22 이상과 `cognizant-ai-labs/agentic-web` 저장소(스킬·검사 스크립트)가 필요합니다.
+
+```shell
+# 이 폴더에서: 네트워크 파일·브리지·디스커버리 파일 재생성
+node <agentic-web>/skills/agentify-website/scripts/build_network.mjs taskmandate.hocon --manifest agent-manifest.json
+
+# 발행 전 자체 점검 (파일만)
+node <agentic-web>/conformance/check_site.mjs https://ckc3705.me/ --files-only
+
+# 사이트 자체 테스트
+node --test "tests/*.test.mjs"
+```
+
+`taskmandate.network.json`, `agent-mcp.json`, `.well-known/`, `bridge/`는 빌드 산출물이므로 손으로 고치지 말고 `.hocon`·매니페스트를 고친 뒤 다시 빌드합니다.
+
+### 배포 전에 꼭 볼 것
+
+1. **CORS 헤더**: 다른 에이전트 사이트가 `agent-manifest.json`·`taskmandate.network.json`을 읽으려면 `Access-Control-Allow-Origin: *`가 필요합니다. 2026-12-16 확인 결과 **GitHub Pages가 모든 응답에 이 헤더를 이미 붙입니다**(`curl -I https://ckc3705.me/` → `access-control-allow-origin: *`). 그래서 별도 프록시 없이 올려도 됩니다. 배포 후 `curl -I https://ckc3705.me/agent-manifest.json`으로 한 번 더 확인하세요.
+2. **LLM 키**: 방문자가 자기 키를 넣는 방식(BYOK)입니다. 사이트가 비용을 대지 않습니다. 기본 라우터는 Otari(`https://api.otari.ai/api/v1`, 모델 `alibaba/qwen3.8-flash`)입니다.
+3. **개인정보 표기**: 어시스턴트는 방문자의 메시지와 읽은 페이지 데이터를 방문자가 고른 LLM 제공자에게 보냅니다. `/privacy/` 02번 항목에 이 내용을 추가해 두었습니다.
+4. **CSP 헤더(선택)**: 스킬은 `runtime/sandbox-worker.js`에 `Content-Security-Policy` 헤더를 권장하지만 GitHub Pages는 임의 헤더를 설정할 수 없습니다. 빼도 동작에는 지장이 없고(로컬 적합성 검사 통과), 강화하려면 Cloudflare 같은 프론트를 둘 때 추가하세요.
+5. 네트워크 파일과 지시문은 공개됩니다. 키·비밀값을 넣지 마세요.
+
+### 배포 후 확인 순서
+
+1. `sites/ckc3705.me/` 전체를 GitHub 웹 업로드로 올린다(`runtime/`·`tests/` 포함, `CNAME` 유지).
+2. `curl -I https://ckc3705.me/agent-manifest.json` → 200 + `access-control-allow-origin: *`.
+3. `node <agentic-web>/conformance/check_site.mjs https://ckc3705.me/` → `Result: PASS` (Otari 키를 넣으면 실제 모델 요청까지 확인).
+4. 브라우저에서 `https://ckc3705.me/#assistant`를 열고 Otari/OpenRouter로 연결해 샘플 질문 6개를 확인한다. 키는 낮은 한도의 것을 쓰고, 끝나면 설정의 **Delete setup** 후 탭을 닫는다.
+
 ## 2. 도메인 DNS (Namecheap, 계정 `ckc3705`)
 
 | 레코드 | 값 | 용도 |
