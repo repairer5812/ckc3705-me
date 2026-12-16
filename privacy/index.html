@@ -284,15 +284,30 @@
 
         <div class="sec" id="scope">
           <div class="num-h"><span class="n">02</span><h2>What this policy covers</h2></div>
-          <p>This policy applies to three things, and only these three:</p>
+          <p>This policy applies to four things, and only these four:</p>
           <ul>
             <li>The static website <code>ckc3705.me</code>, including <code>/mcp/</code>, <code>/privacy/</code> and <code>llms.txt</code></li>
             <li>The public remote MCP server at <code>https://mcp.ckc3705.me/mcp</code> and its five tools</li>
             <li>The public demo at <code>task-mandate-demo.repairer5812.workers.dev</code></li>
+            <li>The assistant on the home page, which runs in your own browser (see below)</li>
           </ul>
           <p>
             It does not cover the source code you download and run yourself, or any third-party assistant,
             website or platform you use to reach these services. Those are governed by their own policies.
+          </p>
+          <h3 style="margin-top:24px">The assistant on the home page</h3>
+          <p>
+            The assistant runs entirely in your browser, on the agent network the site publishes at
+            <code>/agent-manifest.json</code>. When you use it, your messages and the page facts it reads are
+            sent from your browser to the LLM provider you choose in its settings, with your own API key. We
+            do not receive them, cannot read them, and keep no copy: there is no server of ours in that path.
+            Your key stays in this site's browser storage, is sent only to the provider you chose, and is
+            never placed in a URL, a prompt, an action argument or a request to another site. Delete the saved
+            setup in its settings, or close the tab, to end it.
+          </p>
+          <p>
+            The verifier sandbox under the assistant also runs in your browser: it compares the values you
+            enter, files nothing, sends nothing, and keeps its counters only until you reload the page.
           </p>
         </div>
 
@@ -527,6 +542,13 @@
           <p>
             데모 도구는 <b>모의 키와 모의 민원 창구</b>만 사용합니다. 실제 개인정보, 비밀번호, 개인키, 주민등록번호,
             카드번호, 운영 자격증명은 입력하지 마세요. 실제 기관에 접수되거나 결제되는 일은 없습니다.
+          </p>
+          <p>
+            홈페이지의 <b>어시스턴트는 방문자 브라우저에서만</b> 동작합니다. 보내는 메시지와 어시스턴트가 읽은
+            페이지 정보는 방문자가 설정에서 고른 LLM 제공자에게 방문자 본인의 키로 전송되며, 운영자는 이를
+            받지도, 읽지도, 저장하지 않습니다. 키는 이 사이트의 브라우저 저장소에만 남고 선택한 제공자 외에는
+            전송되지 않습니다. 채팅 아래 <b>검증 샌드박스</b>도 브라우저 안에서만 계산하며 아무것도 전송·접수하지
+            않습니다.
           </p>
           <p>
             사이트와 서버는 GitHub Pages·Cloudflare Workers에서 운영되며, 각 사업자는 보안·장애 대응을 위한
